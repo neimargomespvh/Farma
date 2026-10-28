@@ -29,8 +29,12 @@ fi
 echo -e "   -> Node.js $(node -v) detectado."
 echo -e "   -> NPM $(npm -v) detectado."
 
-# 2. Compilar aplicação Web
-echo -e "${CYAN}[2/5] Compilando aplicação Web para produção (dist/)...${RESET}"
+# 2. Instalar dependências
+echo -e "${CYAN}[2/6] Verificando dependências do projeto (npm install)...${RESET}"
+npm install --legacy-peer-deps
+
+# 3. Compilar aplicação Web
+echo -e "${CYAN}[3/6] Compilando aplicação Web para produção (dist/)...${RESET}"
 npm run build
 
 if [ ! -d "dist" ]; then

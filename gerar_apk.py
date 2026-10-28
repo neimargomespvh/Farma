@@ -45,8 +45,12 @@ def main():
 
     print(f"{GREEN}✓ Node.js e NPM detectados com sucesso.{RESET}")
 
-    # 2. Compilar Web
-    print(f"\n{CYAN}[1/5] Compilando frontend web otimizado (npm run build)...{RESET}")
+    # 2. Instalar dependências se necessário
+    print(f"\n{CYAN}[1/6] Verificando dependências do projeto (npm install)...{RESET}")
+    run("npm install --legacy-peer-deps", "Garantindo pacotes atualizados")
+
+    # 3. Compilar Web
+    print(f"\n{CYAN}[2/6] Compilando frontend web otimizado (npm run build)...{RESET}")
     run("npm run build", "Executando build do Vite")
 
     if not os.path.isdir("dist"):

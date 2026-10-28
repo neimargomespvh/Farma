@@ -3,7 +3,11 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
 import os from 'os';
+import { fileURLToPath } from 'url';
 import { defineConfig, Plugin } from 'vite';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 function getLocalIps(): string[] {
   const interfaces = os.networkInterfaces();
@@ -36,11 +40,19 @@ function downloadApiPlugin(): Plugin {
           }));
         }
 
-        if (url === '/gerar_apk_android.sh') {
-          const filePath = path.resolve(__dirname, 'scripts/gerar_apk_android.sh');
+        if (url === '/gerar_apk_android.sh' || url === '/gerar_apk.sh') {
+          const filePath = path.resolve(__dirname, 'scripts/gerar_apk.sh');
           if (fs.existsSync(filePath)) {
             res.setHeader('Content-Type', 'application/x-sh; charset=utf-8');
-            res.setHeader('Content-Disposition', 'attachment; filename="gerar_apk_android.sh"');
+            res.setHeader('Content-Disposition', 'attachment; filename="gerar_apk.sh"');
+            return fs.createReadStream(filePath).pipe(res);
+          }
+        }
+        if (url === '/gerar_apk.py') {
+          const filePath = path.resolve(__dirname, 'scripts/gerar_apk.py');
+          if (fs.existsSync(filePath)) {
+            res.setHeader('Content-Type', 'text/x-python; charset=utf-8');
+            res.setHeader('Content-Disposition', 'attachment; filename="gerar_apk.py"');
             return fs.createReadStream(filePath).pipe(res);
           }
         }
@@ -120,22 +132,22 @@ function supabaseApiPlugin(): Plugin {
             const urlPath = req.url?.split('?')[0];
 
             if (urlPath === '/api/supabase/test') {
-              const { handleTestConnection } = await import('./src/server/supabaseHandler');
+              const { handleTestConnection } = await import('./src/server/supabaseHandler.ts');
               const result = await handleTestConnection(parsedBody);
               res.statusCode = result.success ? 200 : 400;
               res.end(JSON.stringify(result));
             } else if (urlPath === '/api/supabase/init-tables') {
-              const { handleInitTables } = await import('./src/server/supabaseHandler');
+              const { handleInitTables } = await import('./src/server/supabaseHandler.ts');
               const result = await handleInitTables(parsedBody);
               res.statusCode = 200;
               res.end(JSON.stringify(result));
             } else if (urlPath === '/api/supabase/sync-all') {
-              const { handleSyncAll } = await import('./src/server/supabaseHandler');
+              const { handleSyncAll } = await import('./src/server/supabaseHandler.ts');
               const result = await handleSyncAll(parsedBody, parsedBody.data || {});
               res.statusCode = 200;
               res.end(JSON.stringify(result));
             } else if (urlPath === '/api/supabase/fetch-all') {
-              const { handleFetchAll } = await import('./src/server/supabaseHandler');
+              const { handleFetchAll } = await import('./src/server/supabaseHandler.ts');
               const result = await handleFetchAll(parsedBody);
               res.statusCode = 200;
               res.end(JSON.stringify(result));
@@ -165,6 +177,9 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      chunkSizeWarningLimit: 3000,
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
@@ -174,4 +189,5 @@ export default defineConfig(() => {
     },
   };
 });
+
 

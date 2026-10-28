@@ -4,7 +4,7 @@
  */
 
 import pg from 'pg';
-import { SUPABASE_SQL_SCHEMA } from '../services/supabaseSchema';
+import { SUPABASE_SQL_SCHEMA } from '../services/supabaseSchema.ts';
 
 const { Pool } = pg;
 
