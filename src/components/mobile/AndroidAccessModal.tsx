@@ -277,68 +277,127 @@ export const AndroidAccessModal: React.FC<AndroidAccessModalProps> = ({ isOpen, 
               <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-start gap-3">
                 <Terminal className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <h4 className="font-bold text-blue-950 text-sm">Geração de APK Nativo (.apk) com Capacitor</h4>
+                  <h4 className="font-bold text-blue-950 text-sm">Geração de APK Android UbjFarma (.apk)</h4>
                   <p className="text-xs text-blue-800 leading-relaxed">
-                    Criamos um script automatizado que empacota o código web com o Capacitor Android. Ele adiciona suporte à câmera (leitura de código de barras de remédios e QR Code de NFC-e), Bluetooth para mini impressoras térmicas e tráfego local irrestrito.
+                    Você pode gerar o APK diretamente pela nuvem (GitHub Actions sem instalar nada) ou localmente em qualquer computador (Windows, Linux ou Mac) usando nossos scripts automatizados.
                   </p>
+                </div>
+              </div>
+
+              {/* Destaque: GitHub Actions */}
+              <div className="p-4 bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-xl shadow-xs space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-[10px] font-bold uppercase tracking-wider">
+                      Recomendado • 100% em Nuvem
+                    </span>
+                    <h5 className="font-bold text-sm text-white">Compilar APK no GitHub Actions</h5>
+                  </div>
+                  <ExternalLink className="w-4 h-4 text-slate-400" />
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Como seu repositório já está sincronizado, o GitHub compila o arquivo <strong>UbjFarma-ERP-v1.0.apk</strong> de graça e disponibiliza o download direto em menos de 2 minutos.
+                </p>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <a
+                    href="https://github.com/neimargomespvh/Farma/actions"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-3.5 py-2 bg-[#0057b8] hover:bg-blue-600 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                  >
+                    <span>Ir para GitHub Actions (Compilar APK)</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
 
               <div className="space-y-3">
                 <h5 className="font-bold text-slate-900 text-xs uppercase tracking-wider text-slate-500">
-                  Script de Build em 1 Comando:
+                  Ou Execute Localmente no Terminal (1 Comando):
                 </h5>
 
-                <div className="bg-slate-900 text-slate-100 rounded-xl p-3.5 font-mono text-xs space-y-2">
-                  <div className="flex items-center justify-between text-slate-400 text-[11px] pb-1 border-b border-slate-800">
-                    <span>Terminal Linux / Ubuntu / macOS</span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy('bash scripts/gerar_apk_android.sh', 'apk-cmd')}
-                      className="text-slate-400 hover:text-white flex items-center gap-1"
-                    >
-                      {copiedKey === 'apk-cmd' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span>Copiar</span>
-                    </button>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {/* Linux / Mac */}
+                  <div className="bg-slate-900 text-slate-100 rounded-xl p-3.5 font-mono text-xs space-y-2">
+                    <div className="flex items-center justify-between text-slate-400 text-[11px] pb-1 border-b border-slate-800">
+                      <span>Linux / Ubuntu / macOS</span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy('bash scripts/gerar_apk.sh', 'apk-sh')}
+                        className="text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                      >
+                        {copiedKey === 'apk-sh' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                        <span>Copiar</span>
+                      </button>
+                    </div>
+                    <p className="text-amber-200">bash scripts/gerar_apk.sh</p>
                   </div>
-                  <p className="text-teal-400"># Executa a compilação e cria a pasta android/</p>
-                  <p className="text-amber-200">bash scripts/gerar_apk_android.sh</p>
+
+                  {/* Windows / Python */}
+                  <div className="bg-slate-900 text-slate-100 rounded-xl p-3.5 font-mono text-xs space-y-2">
+                    <div className="flex items-center justify-between text-slate-400 text-[11px] pb-1 border-b border-slate-800">
+                      <span>Windows / Qualquer SO (Python)</span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy('python scripts/gerar_apk.py', 'apk-py')}
+                        className="text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                      >
+                        {copiedKey === 'apk-py' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                        <span>Copiar</span>
+                      </button>
+                    </div>
+                    <p className="text-teal-300">python scripts/gerar_apk.py</p>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                   <a
                     href="/gerar_apk_android.sh"
-                    download="gerar_apk_android.sh"
-                    className="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center gap-3 transition-colors group cursor-pointer"
+                    download="gerar_apk.sh"
+                    className="p-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center gap-2.5 transition-colors group cursor-pointer"
                   >
-                    <div className="p-2 bg-emerald-100 text-emerald-800 rounded-lg group-hover:bg-emerald-200">
+                    <div className="p-1.5 bg-emerald-100 text-emerald-800 rounded-lg group-hover:bg-emerald-200">
                       <Download className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="font-bold text-xs text-slate-900">Baixar script gerar_apk_android.sh</div>
-                      <div className="text-[11px] text-slate-500">Script shell pronto para executar</div>
+                      <div className="font-bold text-xs text-slate-900">Baixar gerar_apk.sh</div>
+                      <div className="text-[10px] text-slate-500">Para Linux/macOS</div>
                     </div>
                   </a>
 
-                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-3">
-                    <div className="p-2 bg-blue-100 text-blue-800 rounded-lg">
+                  <a
+                    href="/gerar_apk.py"
+                    download="gerar_apk.py"
+                    className="p-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center gap-2.5 transition-colors group cursor-pointer"
+                  >
+                    <div className="p-1.5 bg-blue-100 text-blue-800 rounded-lg group-hover:bg-blue-200">
+                      <Download className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-xs text-slate-900">Baixar gerar_apk.py</div>
+                      <div className="text-[10px] text-slate-500">Multiplataforma</div>
+                    </div>
+                  </a>
+
+                  <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-2.5">
+                    <div className="p-1.5 bg-purple-100 text-purple-800 rounded-lg">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="font-bold text-xs text-slate-900">ID: br.com.farmacore.erp</div>
-                      <div className="text-[11px] text-slate-500">Android SDK 34 / Java 17</div>
+                      <div className="font-bold text-xs text-slate-900">br.com.ubjfarma.erp</div>
+                      <div className="text-[10px] text-slate-500">Câmera, BT e Rede</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Passos Android Studio */}
-                <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
-                  <h6 className="font-bold text-xs text-slate-900">Como obter o .apk final no Android Studio:</h6>
+                <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-1.5">
+                  <h6 className="font-bold text-xs text-slate-900">Compilar via Android Studio (Opcional):</h6>
                   <ol className="list-decimal list-inside text-xs text-slate-600 space-y-1 pl-1">
-                    <li>Execute o script acima para criar a pasta <code>./android</code>.</li>
+                    <li>Execute um dos scripts acima para inicializar a pasta <code>./android</code>.</li>
                     <li>Abra o <strong>Android Studio</strong> e clique em <strong>Open</strong> selecionando a pasta <code>./android</code>.</li>
                     <li>Vá no menu superior: <strong>Build → Build Bundle(s) / APK(s) → Build APK(s)</strong>.</li>
-                    <li>O arquivo <strong>app-debug.apk</strong> será gerado pronto para instalar em qualquer aparelho Android!</li>
+                    <li>O APK final estará em <code>android/app/build/outputs/apk/debug/app-debug.apk</code>.</li>
                   </ol>
                 </div>
               </div>
