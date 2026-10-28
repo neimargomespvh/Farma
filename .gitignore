@@ -35,3 +35,8 @@ Thumbs.db
 # AI Studio internal artifacts & cache
 .aistudio/
 skills/
+
+# Secrets & Tokens
+*token*.txt
+token.txt
+
