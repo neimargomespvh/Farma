@@ -1,0 +1,6 @@
+{
+  "name": "FarmaCore - Sistema ERP Farmacêutico & RBAC",
+  "description": "Sistema completo de gestão farmacêutica para o mercado brasileiro com RBAC granular, PDV, SNGPC Anvisa, Farmácia Popular, Estoque PEPS, RDC 44 e Multiloja.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

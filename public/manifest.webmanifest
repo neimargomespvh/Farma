@@ -1,0 +1,68 @@
+{
+  "id": "/",
+  "name": "UbjFarma - ERP Farmacêutico & PDV",
+  "short_name": "UbjFarma",
+  "description": "Sistema ERP Farmacêutico completo, PDV Rápido, SNGPC Anvisa e Estoque PEPS para o mercado brasileiro.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#0057b8",
+  "categories": ["medical", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Frente de Caixa (PDV)",
+      "short_name": "PDV",
+      "description": "Acesso rápido ao caixa e emissão de NFC-e",
+      "url": "/?module=mod2_pdv",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Consulta de Estoque",
+      "short_name": "Estoque",
+      "description": "Consulta de lotes e validade PEPS",
+      "url": "/?module=mod3_estoque",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "SNGPC Anvisa",
+      "short_name": "SNGPC",
+      "description": "Livro de controlados e transmissão",
+      "url": "/?module=mod5_fiscal",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

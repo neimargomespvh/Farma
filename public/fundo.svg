@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <!-- Background Base Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f7ff"/>
+      <stop offset="40%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#f4faf6"/>
+      <stop offset="100%" stop-color="#ebf8fc"/>
+    </linearGradient>
+
+    <!-- Top Left Deep Blue Curve -->
+    <linearGradient id="topBlueCurve" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#004aad"/>
+      <stop offset="60%" stop-color="#0066d6"/>
+      <stop offset="100%" stop-color="#1488ff"/>
+    </linearGradient>
+
+    <!-- Top Left Light Wave -->
+    <linearGradient id="topGreenWave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+
+    <!-- Bottom Right Green Curve -->
+    <linearGradient id="bottomGreenCurve" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="50%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#0070f3"/>
+    </linearGradient>
+
+    <!-- Pharmacy Shelves Blur Pattern -->
+    <pattern id="shelfGrid" width="240" height="120" patternUnits="userSpaceOnUse">
+      <rect x="10" y="80" width="220" height="8" rx="4" fill="#e2e8f0" opacity="0.6"/>
+      <rect x="25" y="42" width="24" height="38" rx="3" fill="#cbd5e1" opacity="0.4"/>
+      <rect x="55" y="32" width="30" height="48" rx="3" fill="#93c5fd" opacity="0.4"/>
+      <rect x="92" y="48" width="20" height="32" rx="3" fill="#86efac" opacity="0.4"/>
+      <rect x="120" y="28" width="26" height="52" rx="3" fill="#cbd5e1" opacity="0.4"/>
+      <rect x="154" y="38" width="32" height="42" rx="3" fill="#fca5a5" opacity="0.3"/>
+      <rect x="194" y="45" width="22" height="35" rx="3" fill="#93c5fd" opacity="0.4"/>
+    </pattern>
+
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1920" height="1080" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Pharmacy Shelves in Background (Right half & center) -->
+  <g opacity="0.25" transform="translate(450, 0)">
+    <rect x="0" y="0" width="1470" height="1080" fill="url(#shelfGrid)"/>
+  </g>
+
+  <!-- Clean Apothecary Counter Perspective Lines (Left & Bottom) -->
+  <path d="M 0 650 L 800 780 L 1920 620 L 1920 1080 L 0 1080 Z" fill="#ffffff" opacity="0.6"/>
+
+  <!-- Left Side Medical Cross Watermark -->
+  <g transform="translate(80, 680) scale(1.6)" opacity="0.12">
+    <path d="M 60 0 A 15 15 0 0 1 90 0 L 90 60 L 150 60 A 15 15 0 0 1 150 90 L 90 90 L 90 150 A 15 15 0 0 1 60 150 L 60 90 L 0 90 A 15 15 0 0 1 0 60 L 60 60 Z" fill="#0066cc"/>
+  </g>
+  <g transform="translate(360, 820) scale(0.9)" opacity="0.10">
+    <path d="M 60 0 A 15 15 0 0 1 90 0 L 90 60 L 150 60 A 15 15 0 0 1 150 90 L 90 90 L 90 150 A 15 15 0 0 1 60 150 L 60 90 L 0 90 A 15 15 0 0 1 0 60 L 60 60 Z" fill="#16a34a"/>
+  </g>
+
+  <!-- Top-Left Fluid Curved Banners -->
+  <path d="M -50 -50 L 720 -50 C 600 240 280 280 -50 320 Z" fill="url(#topGreenWave)" opacity="0.85"/>
+  <path d="M -50 -50 L 580 -50 C 440 180 180 240 -50 250 Z" fill="url(#topBlueCurve)"/>
+
+  <!-- Bottom-Right Dynamic Wave Band -->
+  <path d="M 1970 1130 L 1970 700 C 1600 740 1350 920 1050 1130 Z" fill="url(#bottomGreenCurve)"/>
+  <path d="M 1970 1130 L 1970 820 C 1680 840 1480 980 1200 1130 Z" fill="#0066d6" opacity="0.9"/>
+
+  <!-- Central Soft Spotlight for Content / Cards -->
+  <rect x="250" y="80" width="1420" height="920" fill="url(#centerGlow)"/>
+</svg>

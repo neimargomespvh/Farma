@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Cross Green Gradient -->
+    <linearGradient id="crossGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3cd070"/>
+      <stop offset="60%" stop-color="#1db954"/>
+      <stop offset="100%" stop-color="#148a3c"/>
+    </linearGradient>
+
+    <!-- Cross Blue Gradient -->
+    <linearGradient id="crossBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00a3ff"/>
+      <stop offset="60%" stop-color="#0066cc"/>
+      <stop offset="100%" stop-color="#0047a5"/>
+    </linearGradient>
+
+    <!-- Ring Gradient -->
+    <linearGradient id="swooshGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8ce62d"/>
+      <stop offset="40%" stop-color="#22c55e"/>
+      <stop offset="70%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0084ff"/>
+    </linearGradient>
+
+    <!-- Pill Blue Gradient -->
+    <linearGradient id="pillBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00a0ff"/>
+      <stop offset="60%" stop-color="#0062e3"/>
+      <stop offset="100%" stop-color="#003eaf"/>
+    </linearGradient>
+
+    <!-- Pill White Gradient -->
+    <linearGradient id="pillWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#f0f5fa"/>
+      <stop offset="100%" stop-color="#d6e3f0"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#003580" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Cross Background Structure -->
+  <g filter="url(#softShadow)" transform="translate(0, -25)">
+    <!-- Green part of the cross (Top & Left) -->
+    <path d="M 215 80 
+             A 20 20 0 0 1 285 80 
+             L 285 160 
+             L 365 160 
+             A 20 20 0 0 1 365 230 
+             L 285 230 
+             L 285 310 
+             A 20 20 0 0 1 215 310 
+             L 215 230 
+             L 135 230 
+             A 20 20 0 0 1 135 160 
+             L 215 160 Z" 
+          fill="url(#crossGreen)" />
+
+    <!-- Blue part overlay on right & bottom of cross -->
+    <path d="M 250 80 
+             L 285 80 
+             L 285 160 
+             L 365 160 
+             A 20 20 0 0 1 365 230 
+             L 285 230 
+             L 285 310 
+             A 20 20 0 0 1 250 310 Z" 
+          fill="url(#crossBlue)" opacity="0.95" />
+
+    <!-- Orbital Swoosh Ring Behind / Across -->
+    <path d="M 100 290 
+             C 70 340 180 375 290 330 
+             C 380 295 435 210 430 160 
+             C 425 145 400 148 375 165 
+             C 405 210 350 280 260 305 
+             C 170 330 100 315 100 290 Z" 
+          fill="url(#swooshGrad)" />
+
+    <!-- 3D Capsule Pill (Rotated -45 degrees) -->
+    <g transform="translate(250, 195) rotate(-45)">
+      <!-- Pill Shadow -->
+      <rect x="-35" y="-75" width="70" height="150" rx="35" fill="#000000" opacity="0.15" transform="translate(0, 10)" />
+      
+      <!-- Top White Half -->
+      <path d="M -35 0 L 35 0 L 35 -40 A 35 35 0 0 0 -35 -40 Z" fill="url(#pillWhite)" stroke="#e2e8f0" stroke-width="1.5"/>
+      <!-- Top White Highlight Glare -->
+      <path d="M -18 -45 A 15 15 0 0 1 -3 -60 L -3 -35 A 8 8 0 0 1 -18 -30 Z" fill="#ffffff" opacity="0.8"/>
+
+      <!-- Bottom Blue Half -->
+      <path d="M -35 0 L 35 0 L 35 40 A 35 35 0 0 1 -35 40 Z" fill="url(#pillBlue)"/>
+      <!-- Bottom Blue Reflection -->
+      <ellipse cx="-10" cy="20" rx="6" ry="18" fill="#38bdf8" opacity="0.6"/>
+      <!-- Center joint line -->
+      <line x1="-35" y1="0" x2="35" y2="0" stroke="#003eaf" stroke-width="2" opacity="0.4"/>
+    </g>
+
+    <!-- Foreground swoosh crescent accent -->
+    <path d="M 85 270 
+             C 70 325 150 365 240 350 
+             C 200 345 130 325 105 290 Z" 
+          fill="#34d399" />
+  </g>
+
+  <!-- Typography: UbjFarma -->
+  <g transform="translate(45, 335)">
+    <!-- "Ubj" in Rich Blue -->
+    <text x="0" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="88" font-weight="900" fill="#0057b8" letter-spacing="-1">
+      Ubj
+    </text>
+
+    <!-- Leaf accent over 'j' -->
+    <path d="M 118 7 C 120 -10 142 -12 144 5 C 135 15 125 12 118 7 Z" fill="#22c55e" />
+    <path d="M 120 7 C 128 -3 135 0 142 4" stroke="#16a34a" stroke-width="1.5" fill="none" />
+
+    <!-- "Farma" in Lush Green -->
+    <text x="148" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="88" font-weight="900" fill="#15803d" letter-spacing="-1">
+      Farma
+    </text>
+
+    <!-- Slogan: "Mais saúde para você!" -->
+    <text x="20" y="115" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="600" fill="#0f2b5c" letter-spacing="0.5">
+      Mais saúde para você!
+    </text>
+  </g>
+</svg>
