@@ -121,8 +121,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       id: 'mod10_utilitarios',
       label: 'Módulo 10 · Utilitários & Admin',
-      sub: 'Backups, Terminais & Auditoria',
-      icon: Wrench
+      sub: 'Assinatura, APK, Supabase & Linux',
+      icon: Wrench,
+      badge: { text: 'Admin Master', color: 'bg-amber-100 text-amber-950 border border-amber-300' }
     }
   ];
 

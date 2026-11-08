@@ -11,13 +11,26 @@ import { AuditTrailTab } from './security/AuditTrailTab';
 import { ActiveSessionsTab } from './security/ActiveSessionsTab';
 import { UserFormModal } from './security/UserFormModal';
 import { BranchFormModal } from './security/BranchFormModal';
+import { SubscriptionManagementTab } from './security/SubscriptionManagementTab';
 import { 
-  ShieldCheck, Users, Key, FileText, Smartphone, Building2, Crown, Plus
+  ShieldCheck, Users, Key, FileText, Smartphone, Building2, Crown, Plus, Award
 } from 'lucide-react';
 
 export const Mod0Security: React.FC = () => {
-  const { hasAccess, activeUser, auditLogs, showToast } = usePharmacy();
-  const [activeTab, setActiveTab] = useState<'usuarios' | 'empresas' | 'matriz' | 'politicas' | 'auditoria'>('usuarios');
+  const { 
+    hasAccess, 
+    activeUser, 
+    auditLogs, 
+    showToast,
+    subscription,
+    applyLicenseKey,
+    applyEmergencyCode,
+    renewSubscription,
+    simulateExpiration,
+    resetSubscription,
+    isMasterUser
+  } = usePharmacy();
+  const [activeTab, setActiveTab] = useState<'usuarios' | 'empresas' | 'matriz' | 'politicas' | 'auditoria' | 'assinatura'>('usuarios');
 
   // Hooks de domínio
   const userHook = useUsers();
@@ -134,6 +147,28 @@ export const Mod0Security: React.FC = () => {
             <FileText className="w-3.5 h-3.5" />
             <span>Trilha de Auditoria</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('assinatura')}
+            className={`px-4 py-2 text-xs font-semibold border-b-2 flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
+              activeTab === 'assinatura'
+                ? 'border-[#0057b8] text-[#0057b8] bg-blue-50/50'
+                : 'border-transparent text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Award className="w-3.5 h-3.5" />
+            <span>Assinatura & Licença</span>
+            <span className={`text-[9px] px-1.5 py-0.2 rounded font-black uppercase ${
+              subscription.isBlocked 
+                ? 'bg-rose-100 text-rose-800' 
+                : subscription.daysRemaining <= 5 
+                ? 'bg-amber-100 text-amber-800' 
+                : 'bg-emerald-100 text-emerald-800'
+            }`}>
+              {subscription.isBlocked ? 'BLOQUEADA' : `${subscription.daysRemaining}D`}
+            </span>
+          </button>
         </div>
       </div>
 
@@ -189,6 +224,18 @@ export const Mod0Security: React.FC = () => {
 
       {activeTab === 'auditoria' && (
         <AuditTrailTab auditLogs={auditLogs} />
+      )}
+
+      {activeTab === 'assinatura' && (
+        <SubscriptionManagementTab
+          subscription={subscription}
+          onApplyLicenseKey={applyLicenseKey}
+          onApplyEmergencyCode={applyEmergencyCode}
+          onRenewDays={renewSubscription}
+          onSimulateExpiration={simulateExpiration}
+          onResetSubscription={resetSubscription}
+          isMasterUser={isMasterUser}
+        />
       )}
 
       {/* Modals */}

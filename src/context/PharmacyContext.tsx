@@ -12,7 +12,7 @@ import {
   User, Branch, Product, Client, Prescriber, Supplier, PBMPlan, 
   AuditLog, CashierSession, SngpcTransmission, SngpcEntry, SngpcLoss, SngpcSettings, FinancialEntry, 
   ClinicalServiceRecord, StockTransfer, PurchaseOrder, Sale, 
-  UserRole, ModuleId, PermissionAction, RolePermissions 
+  UserRole, ModuleId, PermissionAction, RolePermissions, SubscriptionInfo 
 } from '../types/pharmacy';
 
 import { AuthProvider, useAuth, SupervisorRequest } from './AuthContext';
@@ -146,6 +146,17 @@ export interface PharmacyContextType {
   // Android & Mobile Access Modal
   isAndroidModalOpen: boolean;
   setIsAndroidModalOpen: (open: boolean) => void;
+
+  // Subscription & Licensing Control
+  subscription: SubscriptionInfo;
+  isSubscriptionBlocked: boolean;
+  isSubscriptionModalOpen: boolean;
+  setIsSubscriptionModalOpen: (open: boolean) => void;
+  renewSubscription: (days: number) => void;
+  applyLicenseKey: (key: string) => { success: boolean; message: string };
+  applyEmergencyCode: (code: string) => { success: boolean; message: string };
+  simulateExpiration: () => void;
+  resetSubscription: () => void;
 }
 
 const PharmacyContext = createContext<PharmacyContextType | undefined>(undefined);
@@ -277,7 +288,18 @@ const PharmacyFacadeProvider: React.FC<{ children: ReactNode }> = ({ children })
     isCommercialModalOpen: fiscal.isCommercialModalOpen,
     setIsCommercialModalOpen: fiscal.setIsCommercialModalOpen,
     isAndroidModalOpen: fiscal.isAndroidModalOpen,
-    setIsAndroidModalOpen: fiscal.setIsAndroidModalOpen
+    setIsAndroidModalOpen: fiscal.setIsAndroidModalOpen,
+
+    // Subscription & Licensing
+    subscription: auth.subscription,
+    isSubscriptionBlocked: auth.isSubscriptionBlocked,
+    isSubscriptionModalOpen: auth.isSubscriptionModalOpen,
+    setIsSubscriptionModalOpen: auth.setIsSubscriptionModalOpen,
+    renewSubscription: auth.renewSubscription,
+    applyLicenseKey: auth.applyLicenseKey,
+    applyEmergencyCode: auth.applyEmergencyCode,
+    simulateExpiration: auth.simulateExpiration,
+    resetSubscription: auth.resetSubscription
   };
 
   return (

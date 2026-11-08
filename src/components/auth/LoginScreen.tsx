@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 
 export const LoginScreen: React.FC = () => {
-  const { login, branches, activeBranch, setActiveBranch } = usePharmacy();
+  const { login, branches, activeBranch, setActiveBranch, subscription } = usePharmacy();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -50,9 +50,18 @@ export const LoginScreen: React.FC = () => {
           {/* Top Brand Banner */}
           <div className="pt-8 pb-4 px-6 text-center border-b border-slate-100 bg-gradient-to-b from-blue-50/50 to-white">
             <BrandLogo variant="full" size="lg" className="mx-auto" />
-            <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-[11px] font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
-              <span>Sistema de Gestão & RBAC Farmacêutico</span>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-[11px] font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+                <span>Sistema de Gestão Farmacêutica</span>
+              </div>
+              <div className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black border ${
+                subscription.daysRemaining <= 5 
+                  ? 'bg-amber-50 text-amber-800 border-amber-300' 
+                  : 'bg-emerald-50 text-emerald-800 border-emerald-300'
+              }`}>
+                <span>{subscription.planName.split('(')[0].trim()} · {subscription.daysRemaining > 0 ? `${subscription.daysRemaining}d` : 'Vencida'}</span>
+              </div>
             </div>
           </div>
 

@@ -430,3 +430,39 @@ export interface ClinicalServiceRecord {
   }[];
   declarationNumber: string; // DSF
 }
+
+export type SubscriptionStatus = 
+  | 'active' 
+  | 'expiring_soon' 
+  | 'grace_period' 
+  | 'expired' 
+  | 'suspended' 
+  | 'tampered';
+
+export interface SubscriptionInfo {
+  id: string;
+  planId: 'basic' | 'pro' | 'enterprise';
+  planName: string;
+  cnpj: string;
+  customerName: string;
+  status: SubscriptionStatus;
+  startDate: string; // ISO date YYYY-MM-DD
+  expirationDate: string; // ISO date YYYY-MM-DD
+  gracePeriodDays: number; // tolerância em dias (ex: 3 dias)
+  daysRemaining: number;
+  isExpired: boolean;
+  isBlocked: boolean;
+  maxBranches: number;
+  maxUsers: number;
+  licenseKey: string;
+  signature: string;
+  lastVerifiedTimestamp: number;
+  tamperDetected?: boolean;
+  tamperReason?: string;
+  monthlyFee: number;
+  autoRenew: boolean;
+  supportPhone: string;
+  supportEmail: string;
+  pixKey: string;
+  notes?: string;
+}

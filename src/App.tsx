@@ -25,6 +25,9 @@ import { Mod9Multiloja } from './components/modules/Mod9Multiloja';
 import { Mod10Utilitarios } from './components/modules/Mod10Utilitarios';
 
 import { CommercialPresentationModal } from './components/common/CommercialPresentationModal';
+import { SubscriptionLockScreen } from './components/subscription/SubscriptionLockScreen';
+import { SubscriptionWarningBanner } from './components/subscription/SubscriptionWarningBanner';
+import { SubscriptionModal } from './components/subscription/SubscriptionModal';
 
 const AppContent: React.FC = () => {
   const { 
@@ -36,13 +39,36 @@ const AppContent: React.FC = () => {
     isCommercialModalOpen,
     setIsCommercialModalOpen,
     isAndroidModalOpen,
-    setIsAndroidModalOpen
+    setIsAndroidModalOpen,
+    subscription,
+    isSubscriptionBlocked,
+    isSubscriptionModalOpen,
+    setIsSubscriptionModalOpen,
+    applyLicenseKey,
+    applyEmergencyCode,
+    renewSubscription,
+    simulateExpiration,
+    resetSubscription,
+    isMasterUser
   } = usePharmacy();
   const [activeModule, setActiveModule] = useState<ModuleId>('dashboard');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
-  // If not logged in, show the UbjFarma Login Screen with fundo.png background
+  // 1. Trava Rígida de Segurança: Se a assinatura estiver vencida ou violada, bloqueia o acesso total ao sistema
+  if (isSubscriptionBlocked) {
+    return (
+      <SubscriptionLockScreen 
+        subscription={subscription}
+        onApplyLicenseKey={applyLicenseKey}
+        onApplyEmergencyCode={applyEmergencyCode}
+        onRenewDays={renewSubscription}
+        onResetSubscription={resetSubscription}
+      />
+    );
+  }
+
+  // 2. Se não estiver autenticado, exibe a tela de login
   if (!isAuthenticated) {
     return <LoginScreen />;
   }
@@ -80,6 +106,11 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col font-sans text-slate-800 antialiased selection:bg-[#0057b8] selection:text-white">
+      <SubscriptionWarningBanner 
+        subscription={subscription} 
+        onOpenDetails={() => setIsSubscriptionModalOpen(true)} 
+      />
+      
       <Header 
         onGoToDashboard={() => {
           setActiveModule('dashboard');
@@ -125,6 +156,17 @@ const AppContent: React.FC = () => {
       <AndroidAccessModal
         isOpen={isAndroidModalOpen}
         onClose={() => setIsAndroidModalOpen(false)}
+      />
+      <SubscriptionModal
+        isOpen={isSubscriptionModalOpen}
+        onClose={() => setIsSubscriptionModalOpen(false)}
+        subscription={subscription}
+        onApplyLicenseKey={applyLicenseKey}
+        onApplyEmergencyCode={applyEmergencyCode}
+        onRenewDays={renewSubscription}
+        onSimulateExpiration={simulateExpiration}
+        onResetSubscription={resetSubscription}
+        isMasterUser={isMasterUser}
       />
     </div>
   );

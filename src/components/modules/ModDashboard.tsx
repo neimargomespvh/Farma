@@ -16,6 +16,7 @@ interface ModDashboardProps {
 
 export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
   const { 
+    isMasterUser,
     activeUser, 
     activeBranch, 
     products, 
@@ -25,11 +26,7 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
     clinicalServices,
     purchaseOrders,
     financialEntries,
-    hasAccess,
-    setIsSupabaseModalOpen,
-    setIsInstallerModalOpen,
-    setIsCommercialModalOpen,
-    setIsAndroidModalOpen
+    hasAccess
   } = usePharmacy();
 
   // Metrics
@@ -88,36 +85,12 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
                 Perfil: {activeUser.role.toUpperCase()}
               </span>
               <button
-                onClick={() => setIsAndroidModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-teal-50 border border-teal-300 font-bold text-teal-900 shadow-2xs hover:bg-teal-100 transition-colors cursor-pointer"
-                title="Acessar pelo celular Android, tablet ou rede local (APK / PWA)"
+                onClick={() => onNavigate('mod10_utilitarios')}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-50 border border-amber-300 font-bold text-amber-950 shadow-2xs hover:bg-amber-100 transition-colors cursor-pointer"
+                title="Acessar Módulo 10 - Utilitários & Painel Master (Assinatura, Android, Supabase, Instalador)"
               >
-                <Smartphone className="w-3.5 h-3.5 text-teal-600" />
-                <span>Acesso Android (APK / PWA) & Servidor Local</span>
-              </button>
-              <button
-                onClick={() => setIsCommercialModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-50 border border-indigo-300 font-bold text-indigo-900 shadow-2xs hover:bg-indigo-100 transition-colors cursor-pointer"
-                title="Abrir folder ilustrado e apresentação comercial para clientes"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-                <span>Folder Comercial para Clientes</span>
-              </button>
-              <button
-                onClick={() => setIsSupabaseModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-300 font-semibold text-emerald-800 shadow-2xs hover:bg-emerald-100 transition-colors cursor-pointer"
-                title="Conexão com PostgreSQL Supabase"
-              >
-                <Database className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Supabase PostgreSQL: db.evcbrtpqhbiiliiklhbe</span>
-              </button>
-              <button
-                onClick={() => setIsInstallerModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-orange-50 border border-orange-300 font-semibold text-orange-800 shadow-2xs hover:bg-orange-100 transition-colors cursor-pointer"
-                title="Baixar instalador Python e script .sh para Linux Ubuntu"
-              >
-                <Terminal className="w-3.5 h-3.5 text-orange-600" />
-                <span>Instalador Ubuntu Linux (.py & .sh)</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+                <span>Módulo 10 · Utilitários & Admin Master</span>
               </button>
             </div>
           </div>
@@ -150,13 +123,24 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
                 SNGPC Anvisa & Livros
               </button>
 
-              <button
-                onClick={() => setIsSupabaseModalOpen(true)}
-                className="w-full py-1.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <Database className="w-3.5 h-3.5 text-emerald-600" />
-                Supabase Cloud Sync
-              </button>
+              {isMasterUser ? (
+                <button
+                  onClick={() => onNavigate('mod10_utilitarios')}
+                  className="w-full py-1.5 px-3 bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                  title="Acessar o Hub Central de Administração no Módulo 10"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+                  Módulo 10 · Central Admin
+                </button>
+              ) : (
+                <button
+                  onClick={() => onNavigate('mod3_estoque')}
+                  className="w-full py-1.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-semibold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Boxes className="w-3.5 h-3.5 text-slate-600" />
+                  Consultar Estoque (F3)
+                </button>
+              )}
             </div>
           </div>
         </div>

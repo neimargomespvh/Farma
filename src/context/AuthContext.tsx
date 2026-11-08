@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { 
-  User, Branch, AuditLog, UserRole, ModuleId, PermissionAction, RolePermissions 
+  User, Branch, AuditLog, UserRole, ModuleId, PermissionAction, RolePermissions, SubscriptionInfo 
 } from '../types/pharmacy';
 import { StorageService } from '../services/storage';
 import { checkPermission, RBAC_MATRIX } from '../services/rbacConfig';
@@ -16,6 +16,14 @@ import {
 } from '../lib/dataMode';
 import { IndexedDbService } from '../services/indexedDbStorage';
 import { branchRepository, auditRepository } from '../repositories';
+import { 
+  SubscriptionStorage, 
+  verifyAndEvaluateSubscription, 
+  renewSubscriptionByDays, 
+  activateLicenseKey, 
+  activateEmergencyCode, 
+  simulateImmediateExpiration 
+} from '../services/subscriptionService';
 
 export interface SupervisorRequest {
   actionDescription: string;
@@ -59,6 +67,17 @@ export interface AuthContextType {
   setDataMode: (mode: DataMode) => void;
   isCloudActive: boolean;
   session: Session | null;
+
+  // Subscription & Licensing Control
+  subscription: SubscriptionInfo;
+  isSubscriptionBlocked: boolean;
+  isSubscriptionModalOpen: boolean;
+  setIsSubscriptionModalOpen: (open: boolean) => void;
+  renewSubscription: (days: number) => void;
+  applyLicenseKey: (key: string) => { success: boolean; message: string };
+  applyEmergencyCode: (code: string) => { success: boolean; message: string };
+  simulateExpiration: () => void;
+  resetSubscription: () => void;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -77,6 +96,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [dataMode, setDataModeState] = useState<DataMode>(getDataMode());
   const [session, setSession] = useState<Session | null>(null);
 
+  // Controle Criptográfico de Assinatura & Licenciamento
+  const [subscription, setSubscription] = useState<SubscriptionInfo>(() => {
+    const initialCnpj = StorageService.getBranches()[0]?.cnpj || '12.345.678/0001-90';
+    return SubscriptionStorage.get(initialCnpj);
+  });
+  const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState<boolean>(false);
+
   const [supervisorRequest, setSupervisorRequest] = useState<SupervisorRequest | null>(null);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' | 'warning' } | null>(null);
 
@@ -85,6 +111,70 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setTimeout(() => {
       setToast(prev => prev?.message === message ? null : prev);
     }, 4500);
+  }, []);
+
+  const renewSubscription = useCallback((days: number) => {
+    setSubscription(prev => {
+      const updated = renewSubscriptionByDays(prev, days);
+      showToast(`Assinatura renovada com sucesso por +${days} dias!`, 'success');
+      return updated;
+    });
+  }, [showToast]);
+
+  const applyLicenseKey = useCallback((key: string) => {
+    const res = activateLicenseKey(key, subscription);
+    if (res.success && res.updatedSub) {
+      setSubscription(res.updatedSub);
+      showToast(res.message, 'success');
+    } else {
+      showToast(res.message, 'error');
+    }
+    return res;
+  }, [subscription, showToast]);
+
+  const applyEmergencyCode = useCallback((code: string) => {
+    const res = activateEmergencyCode(code, subscription);
+    if (res.success && res.updatedSub) {
+      setSubscription(res.updatedSub);
+      showToast(res.message, 'success');
+    } else {
+      showToast(res.message, 'error');
+    }
+    return res;
+  }, [subscription, showToast]);
+
+  const simulateExpiration = useCallback(() => {
+    setSubscription(prev => {
+      const updated = simulateImmediateExpiration(prev);
+      showToast('Assinatura vencida simulada! O acesso ao sistema foi bloqueado.', 'warning');
+      return updated;
+    });
+  }, [showToast]);
+
+  const resetSubscription = useCallback(() => {
+    const def = SubscriptionStorage.reset(branches[0]?.cnpj || '12.345.678/0001-90');
+    setSubscription(def);
+    showToast('Assinatura restaurada para o padrão comercial ativo.', 'success');
+  }, [branches, showToast]);
+
+  // Monitoramento periódico de integridade e vencimento da licença
+  useEffect(() => {
+    const checkLicense = () => {
+      setSubscription(prev => {
+        const evaluated = verifyAndEvaluateSubscription(prev);
+        SubscriptionStorage.save(evaluated);
+        return evaluated;
+      });
+    };
+
+    checkLicense();
+    const interval = setInterval(checkLicense, 60000);
+    window.addEventListener('focus', checkLicense);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('focus', checkLicense);
+    };
   }, []);
 
   const setDataMode = (mode: DataMode) => {
@@ -587,7 +677,18 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       dataMode,
       setDataMode,
       isCloudActive,
-      session
+      session,
+
+      // Subscription & Licensing
+      subscription,
+      isSubscriptionBlocked: subscription.isBlocked,
+      isSubscriptionModalOpen,
+      setIsSubscriptionModalOpen,
+      renewSubscription,
+      applyLicenseKey,
+      applyEmergencyCode,
+      simulateExpiration,
+      resetSubscription
     }}>
       {children}
     </AuthContext.Provider>

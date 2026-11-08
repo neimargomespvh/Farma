@@ -43,7 +43,9 @@ export const Header: React.FC<HeaderProps> = ({
     setIsAndroidModalOpen,
     isMasterUser,
     dataMode,
-    setDataMode
+    setDataMode,
+    subscription,
+    setIsSubscriptionModalOpen
   } = usePharmacy();
 
   const activeRoleDef = SYSTEM_ROLES.find(r => r.id === activeUser.role);
@@ -177,55 +179,93 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="lg:hidden">{settings.offlineMode ? 'Offline' : 'Online'}</span>
           </button>
 
-          {/* Supabase Cloud Storage */}
-          <button
-            onClick={() => setIsSupabaseModalOpen(true)}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition-colors cursor-pointer font-semibold"
-            title="Abrir painel de banco de dados Supabase PostgreSQL"
-          >
-            <Database className="w-3.5 h-3.5 text-emerald-600" />
-            <span className="hidden xl:inline">Supabase Cloud</span>
-            <span className={`text-[9px] px-1.5 py-0.2 rounded font-extrabold uppercase ${
-              dataMode === 'hybrid' ? 'bg-teal-200 text-teal-950 border border-teal-300' :
-              dataMode === 'cloud' ? 'bg-blue-200 text-blue-950 border border-blue-300' :
-              'bg-amber-200 text-amber-950 border border-amber-300'
-            }`}>
-              {dataMode === 'hybrid' ? 'HÍBRIDO' : dataMode === 'cloud' ? 'CLOUD' : 'LOCAL'}
-            </span>
-          </button>
+          {/* Controles Administrativos Exclusivos do Administrador Master */}
+          {isMasterUser && (
+            <>
+              {/* Supabase Cloud Storage */}
+              <button
+                onClick={() => setIsSupabaseModalOpen(true)}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition-colors cursor-pointer font-semibold shadow-2xs"
+                title="Abrir painel de banco de dados Supabase PostgreSQL"
+              >
+                <Database className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="hidden xl:inline">Supabase Cloud</span>
+                <span className={`text-[9px] px-1.5 py-0.2 rounded font-extrabold uppercase ${
+                  dataMode === 'hybrid' ? 'bg-teal-200 text-teal-950 border border-teal-300' :
+                  dataMode === 'cloud' ? 'bg-blue-200 text-blue-950 border border-blue-300' :
+                  'bg-amber-200 text-amber-950 border border-amber-300'
+                }`}>
+                  {dataMode === 'hybrid' ? 'HÍBRIDO' : dataMode === 'cloud' ? 'CLOUD' : 'LOCAL'}
+                </span>
+              </button>
 
-          {/* Android & Mobile Access */}
-          <button
-            onClick={() => setIsAndroidModalOpen(true)}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-900 transition-colors cursor-pointer font-bold"
-            title="Acessar pelo Android, Celular, Tablet ou Rede Local (PWA / APK)"
-          >
-            <Smartphone className="w-3.5 h-3.5 text-teal-600" />
-            <span className="hidden xl:inline">Android & Mobile</span>
-            <span className="text-[9px] px-1 py-0.2 rounded font-black uppercase bg-teal-200 text-teal-950">
-              APK/PWA
-            </span>
-          </button>
+              {/* Android & Mobile Access */}
+              <button
+                onClick={() => setIsAndroidModalOpen(true)}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-900 transition-colors cursor-pointer font-bold shadow-2xs"
+                title="Acessar pelo Android, Celular, Tablet ou Rede Local (PWA / APK)"
+              >
+                <Smartphone className="w-3.5 h-3.5 text-teal-600" />
+                <span className="hidden xl:inline">Android & Mobile</span>
+                <span className="text-[9px] px-1 py-0.2 rounded font-black uppercase bg-teal-200 text-teal-950">
+                  APK/PWA
+                </span>
+              </button>
 
-          {/* Ubuntu Linux Installer */}
-          <button
-            onClick={() => setIsInstallerModalOpen(true)}
-            className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-800 transition-colors cursor-pointer font-semibold"
-            title="Baixar instalador Python e script .sh para Linux Ubuntu"
-          >
-            <Terminal className="w-3.5 h-3.5 text-orange-600" />
-            <span>Instalador Ubuntu</span>
-          </button>
+              {/* Ubuntu Linux Installer */}
+              <button
+                onClick={() => setIsInstallerModalOpen(true)}
+                className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-800 transition-colors cursor-pointer font-semibold shadow-2xs"
+                title="Baixar instalador Python e script .sh para Linux Ubuntu"
+              >
+                <Terminal className="w-3.5 h-3.5 text-orange-600" />
+                <span>Instalador Ubuntu</span>
+              </button>
 
-          {/* Folder Comercial & Proposta */}
-          <button
-            onClick={() => setIsCommercialModalOpen(true)}
-            className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 transition-colors cursor-pointer font-bold"
-            title="Apresentação Comercial & Folder para Clientes FarmaCore"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-            <span>Folder Comercial</span>
-          </button>
+              {/* Folder Comercial & Proposta */}
+              <button
+                onClick={() => setIsCommercialModalOpen(true)}
+                className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 transition-colors cursor-pointer font-bold shadow-2xs"
+                title="Apresentação Comercial & Folder para Clientes FarmaCore"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Folder Comercial</span>
+              </button>
+
+              {/* Licença & Assinatura UbjFarma */}
+              <button
+                onClick={() => setIsSubscriptionModalOpen(true)}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border transition-colors cursor-pointer font-bold shadow-2xs ${
+                  subscription.isBlocked 
+                    ? 'bg-rose-50 border-rose-300 text-rose-900 hover:bg-rose-100 animate-pulse'
+                    : subscription.status === 'grace_period'
+                    ? 'bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100'
+                    : subscription.daysRemaining <= 5
+                    ? 'bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100'
+                    : 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100'
+                }`}
+                title="Controle de Assinatura & Vigência da Licença UbjFarma"
+              >
+                <CheckCircle className={`w-3.5 h-3.5 ${
+                  subscription.isBlocked ? 'text-rose-600' : subscription.daysRemaining <= 5 ? 'text-amber-600' : 'text-emerald-600'
+                }`} />
+                <span className="hidden xl:inline">Licença</span>
+                <span className={`text-[9px] px-1.5 py-0.5 rounded font-black uppercase ${
+                  subscription.isBlocked 
+                    ? 'bg-rose-200 text-rose-950 border border-rose-300' 
+                    : subscription.daysRemaining <= 0 
+                    ? 'bg-amber-200 text-amber-950 border border-amber-300' 
+                    : 'bg-emerald-200 text-emerald-950 border border-emerald-300'
+                }`}>
+                  {subscription.isBlocked 
+                    ? 'BLOQUEADO' 
+                    : subscription.daysRemaining <= 0 
+                    ? 'TOLERÂNCIA' 
+                    : `${subscription.daysRemaining}D`}
+                </span>
+              </button>
+            </>
+          )}
         </div>
 
         {/* Right: Quick RBAC Role Switcher & User Actions */}
