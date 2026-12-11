@@ -51,7 +51,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: 'Painel Geral & Dashboard',
       sub: 'Visão Executiva & Indicadores',
       icon: LayoutDashboard,
-      badge: { text: 'UbjFarma', color: 'bg-blue-900/60 text-blue-200 border border-blue-700' }
+      badge: { text: 'UbjFarma', color: 'bg-emerald-900/50 text-emerald-200 border border-emerald-700/60' }
     },
     {
       id: 'mod0_seguranca',
@@ -149,26 +149,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Sidebar Retrátil / Drawer */}
       <aside 
         className={`
+          ubj-sidebar
           fixed lg:sticky top-0 lg:top-16 z-50 lg:z-30
           h-screen lg:h-[calc(100vh-4rem)]
-          bg-slate-900 text-slate-300 flex flex-col shrink-0 border-r border-slate-800
+          text-slate-300 flex flex-col shrink-0
           transition-all duration-300 ease-in-out shadow-2xl lg:shadow-none
-          ${isCollapsed ? 'lg:w-20' : 'lg:w-72'}
-          w-72 sm:w-80
+          ${isCollapsed ? 'lg:w-[4.5rem]' : 'lg:w-72'}
+          w-[min(20rem,88vw)]
           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
         {/* Top Header / Subheader */}
-        <div className="px-4 py-3.5 border-b border-slate-800 text-[11px] font-semibold tracking-wider uppercase text-slate-400 flex items-center justify-between">
+        <div className="px-4 py-3.5 border-b border-emerald-900/50 text-[11px] font-semibold tracking-wider uppercase text-emerald-100/60 flex items-center justify-between">
           {/* Mobile view top bar */}
           <div className="flex items-center justify-between w-full lg:hidden">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
-              <span className="text-white font-bold text-xs tracking-wide">Módulos do Sistema Farma</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+              <span className="text-white font-bold text-xs tracking-wide">Módulos FarmaCore</span>
             </div>
             <button
               onClick={onCloseMobile}
-              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-emerald-100/70 hover:text-white hover:bg-emerald-900/40 transition-colors cursor-pointer"
               title="Fechar Menu"
             >
               <X className="w-5 h-5" />
@@ -179,13 +180,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="hidden lg:flex items-center justify-between w-full">
             {!isCollapsed ? (
               <>
-                <span className="truncate">Módulos do Sistema Farma</span>
+                <span className="truncate">Módulos do Sistema</span>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-teal-400 font-mono text-[10px]">11 Módulos</span>
+                  <span className="text-emerald-400 font-mono text-[10px]">11</span>
                   {onToggleCollapse && (
                     <button
                       onClick={onToggleCollapse}
-                      className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors ml-1 cursor-pointer"
+                      className="p-1 rounded-md text-emerald-100/60 hover:text-white hover:bg-emerald-900/40 transition-colors ml-1 cursor-pointer"
                       title="Recolher Menu (Ocultar Nomes)"
                     >
                       <ChevronLeft className="w-4 h-4" />
@@ -198,10 +199,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 {onToggleCollapse && (
                   <button
                     onClick={onToggleCollapse}
-                    className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="p-1 rounded-md text-emerald-100/60 hover:text-white hover:bg-emerald-900/40 transition-colors cursor-pointer"
                     title="Expandir Menu Completo"
                   >
-                    <ChevronRight className="w-4 h-4 text-teal-400" />
+                    <ChevronRight className="w-4 h-4 text-emerald-400" />
                   </button>
                 )}
               </div>
@@ -210,7 +211,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Nav List de Módulos */}
-        <nav className="p-2 space-y-1.5 flex-1 overflow-y-auto custom-scrollbar">
+        <nav className="p-2 space-y-1 flex-1 overflow-y-auto custom-scrollbar">
           {menuItems.map(item => {
             const isAllowed = hasAccess(item.id, 'view');
             const isSelected = activeModule === item.id;
@@ -221,26 +222,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSelect(item.id)}
-                  className={`w-full text-left rounded-xl transition-all flex items-center group relative cursor-pointer ${
+                  className={`w-full text-left rounded-xl transition-all duration-200 flex items-center group relative cursor-pointer ${
                     isCollapsed ? 'justify-center p-3' : 'justify-between px-3 py-2.5 text-xs'
                   } ${
                     isSelected
-                      ? 'bg-gradient-to-r from-[#0057b8] to-[#16a34a] text-white font-semibold shadow-md'
+                      ? 'ubj-sidebar-item-active font-semibold'
                       : isAllowed
-                        ? 'hover:bg-slate-800/80 text-slate-300 hover:text-white'
-                        : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-300'
+                        ? 'hover:bg-emerald-900/35 text-slate-300 hover:text-white'
+                        : 'text-slate-500 hover:bg-emerald-950/30 hover:text-slate-300'
                   }`}
                   title={isCollapsed ? `${item.label} - ${item.sub}` : undefined}
                 >
                   <div className={`flex items-center gap-2.5 min-w-0 ${isCollapsed ? 'justify-center' : ''}`}>
                     <Icon className={`w-4 h-4 shrink-0 ${
-                      isSelected ? 'text-white' : isAllowed ? 'text-slate-400 group-hover:text-green-400' : 'text-slate-500'
+                      isSelected ? 'text-white' : isAllowed ? 'text-emerald-400/80 group-hover:text-emerald-300' : 'text-slate-600'
                     }`} />
                     
                     {!isCollapsed && (
                       <div className="truncate text-left">
                         <div className="truncate font-medium leading-snug">{item.label}</div>
-                        <div className={`truncate text-[10px] ${isSelected ? 'text-blue-100' : 'text-slate-400'}`}>{item.sub}</div>
+                        <div className={`truncate text-[10px] ${isSelected ? 'text-emerald-50/90' : 'text-slate-500'}`}>{item.sub}</div>
                       </div>
                     )}
                   </div>

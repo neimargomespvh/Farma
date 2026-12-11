@@ -35,25 +35,26 @@ export const LoginScreen: React.FC = () => {
 
   return (
     <div 
-      className="min-h-screen w-full flex items-center justify-center p-4 relative overflow-hidden bg-cover bg-center"
+      className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 relative overflow-hidden bg-cover bg-center"
       style={{
-        backgroundImage: `linear-gradient(rgba(240, 247, 255, 0.88), rgba(255, 255, 255, 0.94)), url('/fundo.svg'), url('/fundo.png')`
+        backgroundImage: `linear-gradient(165deg, rgba(6, 78, 42, 0.92) 0%, rgba(15, 118, 68, 0.88) 40%, rgba(240, 253, 244, 0.95) 100%), url('/fundo.svg'), url('/fundo.png')`
       }}
     >
       {/* Decorative Brand Color Accents */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-green-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-5%] w-[28rem] h-[28rem] bg-emerald-400/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-5%] w-[28rem] h-[28rem] bg-lime-300/15 rounded-full blur-3xl pointer-events-none" />
 
       {/* Main Login Container */}
       <div className="max-w-md w-full relative z-10 animate-in fade-in zoom-in-95 duration-200">
-        <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden">
+        <div className="bg-white/97 backdrop-blur-md rounded-3xl shadow-[0_20px_60px_rgba(6,78,42,0.28)] border border-emerald-100/80 overflow-hidden">
           {/* Top Brand Banner */}
-          <div className="pt-8 pb-4 px-6 text-center border-b border-slate-100 bg-gradient-to-b from-blue-50/50 to-white">
+          <div className="pt-8 pb-4 px-6 text-center border-b border-emerald-50 bg-gradient-to-b from-emerald-50/80 to-white">
             <BrandLogo variant="full" size="lg" className="mx-auto" />
+            <p className="mt-2 text-[11px] font-medium text-emerald-800/80">Tecnologia que cuida do seu negócio</p>
             <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-[11px] font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
-                <span>Sistema de Gestão Farmacêutica</span>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <span>ERP Farmacêutico · Pequeno e Médio Porte</span>
               </div>
               <div className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black border ${
                 subscription.daysRemaining <= 5 
@@ -78,7 +79,7 @@ export const LoginScreen: React.FC = () => {
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
-                  <Building2 className="w-3.5 h-3.5 text-blue-600" />
+                  <Building2 className="w-3.5 h-3.5 text-emerald-600" />
                   Filial de Acesso
                 </span>
                 <span className="text-[10px] text-slate-600 font-normal">Identificação de Loja</span>
@@ -89,7 +90,7 @@ export const LoginScreen: React.FC = () => {
                   const b = branches.find(item => item.id === e.target.value);
                   if (b) setActiveBranch(b);
                 }}
-                className="w-full px-3.5 py-2.5 text-xs font-semibold border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-800 cursor-pointer"
+                className="w-full px-3.5 py-2.5 text-xs font-semibold border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 transition-all text-slate-800 cursor-pointer"
               >
                 {branches.map(b => (
                   <option key={b.id} value={b.id}>
@@ -102,7 +103,7 @@ export const LoginScreen: React.FC = () => {
             {/* Username */}
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-blue-600" />
+                <User className="w-3.5 h-3.5 text-emerald-600" />
                 Login de Acesso / Usuário
               </label>
               <div className="relative">
@@ -115,7 +116,8 @@ export const LoginScreen: React.FC = () => {
                     setErrorMsg('');
                   }}
                   placeholder="Digite seu usuário"
-                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-900"
+                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 transition-all text-slate-900"
+                  autoComplete="username"
                 />
               </div>
             </div>
@@ -136,7 +138,8 @@ export const LoginScreen: React.FC = () => {
                     setErrorMsg('');
                   }}
                   placeholder="••••••••"
-                  className="w-full pl-3.5 pr-10 py-2.5 text-xs font-medium border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-900"
+                  className="w-full pl-3.5 pr-10 py-2.5 text-xs font-medium border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 transition-all text-slate-900"
+                  autoComplete="current-password"
                 />
                 <button
                   type="button"
@@ -174,7 +177,7 @@ export const LoginScreen: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-[#0057b8] via-[#0066cc] to-[#16a34a] hover:from-[#0047a5] hover:to-[#15803d] shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+              className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white ubj-gradient hover:brightness-105 shadow-md shadow-emerald-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-60"
             >
               {loading ? (
                 <span>Autenticando sessão...</span>
@@ -190,7 +193,7 @@ export const LoginScreen: React.FC = () => {
           {/* Security Banner Footer */}
           <div className="px-6 py-3 bg-slate-50/80 border-t border-slate-100 text-center">
             <span className="text-[11px] text-slate-600 flex items-center justify-center gap-1.5 font-medium">
-              <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               Autenticação protegida por criptografia e trilha de auditoria
             </span>
           </div>

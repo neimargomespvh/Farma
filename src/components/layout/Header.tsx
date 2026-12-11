@@ -52,14 +52,14 @@ export const Header: React.FC<HeaderProps> = ({
   const pendingSngpc = sngpcTransmissions.find(s => s.status === 'pendente');
 
   return (
-    <header className="bg-white border-b border-slate-200 sticky top-0 z-40 text-slate-800 shadow-2xs">
+    <header className="bg-white/90 backdrop-blur-md border-b border-emerald-100/80 sticky top-0 z-40 text-slate-800 shadow-[0_1px_0_rgba(22,163,74,0.06),0_8px_24px_rgba(15,23,42,0.04)]">
       {/* Toast Alert bar if present */}
       {toast && (
         <div className={`px-4 py-2 text-xs font-medium flex items-center justify-between transition-all ${
           toast.type === 'error' ? 'bg-rose-600 text-white' :
           toast.type === 'warning' ? 'bg-amber-500 text-white' :
           toast.type === 'success' ? 'bg-[#16a34a] text-white' :
-          'bg-[#0057b8] text-white'
+          'bg-[#15803d] text-white'
         }`}>
           <div className="flex items-center gap-2 max-w-7xl mx-auto w-full">
             {toast.type === 'error' ? <AlertCircle className="w-4 h-4 shrink-0" /> :
@@ -77,12 +77,12 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onToggleMobileMenu}
-            className="p-2 -ml-1 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-xl lg:hidden transition-colors cursor-pointer"
+            className="p-2 -ml-1 text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 rounded-xl lg:hidden transition-colors cursor-pointer"
             title={isMobileMenuOpen ? "Fechar Menu de Módulos" : "Abrir Menu de Módulos"}
             aria-label="Menu de Módulos"
           >
             {isMobileMenuOpen ? (
-              <X className="w-5 h-5 text-teal-600" />
+              <X className="w-5 h-5 text-emerald-600" />
             ) : (
               <Menu className="w-5 h-5" />
             )}
@@ -102,11 +102,11 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onToggleCollapse}
-              className="hidden lg:flex p-1.5 ml-1 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+              className="hidden lg:flex p-1.5 ml-1 text-slate-500 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer"
               title={isCollapsed ? "Expandir Menu Lateral (Módulos)" : "Recolher Menu Lateral (Módulos)"}
             >
               {isCollapsed ? (
-                <PanelLeftOpen className="w-4 h-4 text-[#0057b8]" />
+                <PanelLeftOpen className="w-4 h-4 text-emerald-600" />
               ) : (
                 <PanelLeftClose className="w-4 h-4 text-slate-600" />
               )}

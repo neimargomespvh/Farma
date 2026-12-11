@@ -105,7 +105,7 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col font-sans text-slate-800 antialiased selection:bg-[#0057b8] selection:text-white">
+    <div className="ubj-app-shell flex flex-col font-sans text-slate-800 antialiased">
       <SubscriptionWarningBanner 
         subscription={subscription} 
         onOpenDetails={() => setIsSubscriptionModalOpen(true)} 
@@ -122,12 +122,12 @@ const AppContent: React.FC = () => {
         onToggleCollapse={() => setIsSidebarCollapsed(prev => !prev)}
       />
       
-      <div className="flex-1 flex overflow-hidden relative">
+      <div className="flex-1 flex overflow-hidden relative min-h-0">
         <Sidebar 
           activeModule={activeModule} 
           onSelectModule={(mod) => {
             setActiveModule(mod);
-            setIsMobileMenuOpen(false); // Ocultação automática do menu
+            setIsMobileMenuOpen(false);
           }}
           isMobileOpen={isMobileMenuOpen}
           onCloseMobile={() => setIsMobileMenuOpen(false)}
@@ -135,7 +135,7 @@ const AppContent: React.FC = () => {
           onToggleCollapse={() => setIsSidebarCollapsed(prev => !prev)}
         />
         
-        <main className="flex-1 overflow-y-auto p-3 sm:p-5 lg:p-7 max-w-7xl w-full mx-auto min-w-0 transition-all duration-300">
+        <main className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-5 lg:p-7 max-w-7xl w-full mx-auto min-w-0 transition-all duration-300">
           {renderModuleContent()}
         </main>
       </div>

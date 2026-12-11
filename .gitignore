@@ -42,3 +42,5 @@ token.txt
 
 public/ubj_farma_completo.zip
 __pycache__/
+.vercel
+.env*

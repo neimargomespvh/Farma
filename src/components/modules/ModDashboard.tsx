@@ -109,7 +109,7 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
             <div className="space-y-1.5 text-xs">
               <button
                 onClick={() => onNavigate('mod2_pdv')}
-                className="w-full py-2 px-3 bg-gradient-to-r from-[#0057b8] to-[#16a34a] hover:from-[#0047a5] hover:to-[#15803d] text-white font-bold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2 px-3 ubj-gradient hover:brightness-105 text-white font-bold rounded-xl shadow-sm shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShoppingCart className="w-3.5 h-3.5" />
                 Acessar PDV / Caixa (F2)
@@ -147,7 +147,7 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
       </div>
 
       {/* KPI Cards Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Card 1: Vendas Hoje */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
           <div className="flex items-center justify-between text-slate-500 text-xs">
@@ -235,7 +235,7 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
           {/* Módulo 2: PDV */}
           <button
             onClick={() => onNavigate('mod2_pdv')}
-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
+            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -262,7 +262,7 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
           {/* Módulo 3: Estoque */}
           <button
             onClick={() => onNavigate('mod3_estoque')}
-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
+            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -289,7 +289,7 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
           {/* Módulo 5: Fiscal & SNGPC */}
           <button
             onClick={() => onNavigate('mod5_fiscal')}
-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
+            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -316,7 +316,7 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
           {/* Módulo 8: Serviços Farmacêuticos */}
           <button
             onClick={() => onNavigate('mod8_servicos')}
-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-teal-500 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
+            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -343,7 +343,7 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
           {/* Módulo 4: Compras */}
           <button
             onClick={() => onNavigate('mod4_compras')}
-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
+            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -370,7 +370,7 @@ export const ModDashboard: React.FC<ModDashboardProps> = ({ onNavigate }) => {
           {/* Módulo 0: Segurança & RBAC */}
           <button
             onClick={() => onNavigate('mod0_seguranca')}
-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-slate-800 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
+            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between mb-3">

@@ -1,0 +1,591 @@
+--- a/src/index.css
++++ b/src/index.css
+@@ -1 +1,210 @@
+ @import "tailwindcss";
++
++/* =============================================================================
++   UBJFARMA / FarmaCore — Design System
++   Cores alinhadas à identidade visual (verde farmacêutico + azul de apoio)
++   ============================================================================= */
++
++:root {
++  /* Brand primary — verde da cruz / marketing */
++  --ubj-green-50: #f0fdf4;
++  --ubj-green-100: #dcfce7;
++  --ubj-green-200: #bbf7d0;
++  --ubj-green-300: #86efac;
++  --ubj-green-400: #4ade80;
++  --ubj-green-500: #22c55e;
++  --ubj-green-600: #16a34a;
++  --ubj-green-700: #15803d;
++  --ubj-green-800: #166534;
++  --ubj-green-900: #14532d;
++
++  /* Brand secondary — azul do emblema */
++  --ubj-blue-500: #0084ff;
++  --ubj-blue-600: #0057b8;
++  --ubj-blue-700: #0047a5;
++  --ubj-blue-800: #003eaf;
++
++  /* Surfaces */
++  --ubj-bg: #f3f6f4;
++  --ubj-bg-soft: #eef7f1;
++  --ubj-card: #ffffff;
++  --ubj-border: #e2e8f0;
++  --ubj-text: #0f172a;
++  --ubj-muted: #64748b;
++
++  /* Sidebar */
++  --ubj-sidebar: #0b1f14;
++  --ubj-sidebar-elevated: #102a1c;
++  --ubj-sidebar-border: #1a3d2a;
++  --ubj-sidebar-text: #cbd5e1;
++  --ubj-sidebar-muted: #94a3b8;
++
++  /* Radius & shadow */
++  --ubj-radius: 1rem;
++  --ubj-radius-sm: 0.75rem;
++  --ubj-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.06);
++  --ubj-shadow-lg: 0 10px 40px rgb(15 23 42 / 0.12);
++
++  color-scheme: light;
++}
++
++html,
++body,
++#root {
++  min-height: 100%;
++}
++
++body {
++  margin: 0;
++  background: var(--ubj-bg);
++  color: var(--ubj-text);
++  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
++    "Helvetica Neue", Arial, sans-serif;
++  -webkit-font-smoothing: antialiased;
++  -moz-osx-font-smoothing: grayscale;
++  text-rendering: optimizeLegibility;
++}
++
++/* Selection */
++::selection {
++  background: color-mix(in srgb, var(--ubj-green-600) 85%, transparent);
++  color: #fff;
++}
++
++/* Focus ring acessível */
++:focus-visible {
++  outline: 2px solid var(--ubj-green-600);
++  outline-offset: 2px;
++}
++
++/* Scrollbar elegante */
++.custom-scrollbar,
++main,
++aside nav {
++  scrollbar-width: thin;
++  scrollbar-color: color-mix(in srgb, var(--ubj-green-600) 40%, #cbd5e1) transparent;
++}
++
++.custom-scrollbar::-webkit-scrollbar,
++main::-webkit-scrollbar,
++aside nav::-webkit-scrollbar {
++  width: 8px;
++  height: 8px;
++}
++
++.custom-scrollbar::-webkit-scrollbar-thumb,
++main::-webkit-scrollbar-thumb,
++aside nav::-webkit-scrollbar-thumb {
++  background: color-mix(in srgb, var(--ubj-green-600) 35%, #94a3b8);
++  border-radius: 999px;
++}
++
++.custom-scrollbar::-webkit-scrollbar-thumb:hover,
++main::-webkit-scrollbar-thumb:hover,
++aside nav::-webkit-scrollbar-thumb:hover {
++  background: var(--ubj-green-600);
++}
++
++/* Cards padrão do ERP */
++.ubj-card {
++  background: var(--ubj-card);
++  border: 1px solid var(--ubj-border);
++  border-radius: var(--ubj-radius);
++  box-shadow: var(--ubj-shadow);
++}
++
++.ubj-card-hover {
++  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
++}
++
++.ubj-card-hover:hover {
++  transform: translateY(-1px);
++  box-shadow: var(--ubj-shadow-lg);
++  border-color: color-mix(in srgb, var(--ubj-green-500) 35%, var(--ubj-border));
++}
++
++/* Botão primário da marca */
++.ubj-btn-primary {
++  background: linear-gradient(135deg, var(--ubj-green-600), var(--ubj-green-700));
++  color: #fff;
++  font-weight: 700;
++  border-radius: 0.75rem;
++  box-shadow: 0 6px 16px rgb(22 163 74 / 0.25);
++  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
++}
++
++.ubj-btn-primary:hover {
++  filter: brightness(1.05);
++  box-shadow: 0 8px 20px rgb(22 163 74 / 0.32);
++}
++
++.ubj-btn-primary:active {
++  transform: translateY(1px);
++}
++
++/* Gradiente de marca (verde dominante, azul de apoio — como no material de marketing) */
++.ubj-gradient {
++  background: linear-gradient(135deg, var(--ubj-green-600) 0%, var(--ubj-green-700) 55%, var(--ubj-blue-700) 100%);
++}
++
++.ubj-gradient-soft {
++  background: linear-gradient(135deg, var(--ubj-green-50), #fff 45%, #eff6ff);
++}
++
++/* KPI chips do dashboard (estilo da arte) */
++.ubj-kpi {
++  border-radius: 1rem;
++  padding: 1rem 1.1rem;
++  color: #fff;
++  box-shadow: 0 10px 24px rgb(15 23 42 / 0.12);
++}
++
++.ubj-kpi-green { background: linear-gradient(145deg, #22c55e, #15803d); }
++.ubj-kpi-lime  { background: linear-gradient(145deg, #84cc16, #4d7c0f); }
++.ubj-kpi-teal  { background: linear-gradient(145deg, #14b8a6, #0f766e); }
++.ubj-kpi-blue  { background: linear-gradient(145deg, #3b82f6, #1d4ed8); }
++.ubj-kpi-amber { background: linear-gradient(145deg, #f59e0b, #b45309); }
++
++/* Shell do app */
++.ubj-app-shell {
++  min-height: 100vh;
++  background:
++    radial-gradient(1200px 500px at 10% -10%, rgb(34 197 94 / 0.08), transparent 55%),
++    radial-gradient(900px 400px at 100% 0%, rgb(0 132 255 / 0.06), transparent 50%),
++    var(--ubj-bg);
++}
++
++/* Sidebar skin */
++.ubj-sidebar {
++  background: linear-gradient(180deg, #0c2217 0%, #0a1a12 55%, #08140e 100%);
++  border-right: 1px solid var(--ubj-sidebar-border);
++  color: var(--ubj-sidebar-text);
++}
++
++.ubj-sidebar-item-active {
++  background: linear-gradient(135deg, var(--ubj-green-600), color-mix(in srgb, var(--ubj-green-700) 70%, var(--ubj-blue-700)));
++  color: #fff;
++  box-shadow: 0 8px 18px rgb(22 163 74 / 0.28);
++}
++
++/* Responsividade auxiliar */
++@media (max-width: 640px) {
++  .ubj-hide-xs { display: none !important; }
++}
++
++@media (max-width: 1024px) {
++  .ubj-card {
++    border-radius: 0.875rem;
++  }
++}
++
++/* Reduz motion para quem prefere */
++@media (prefers-reduced-motion: reduce) {
++  *,
++  *::before,
++  *::after {
++    animation-duration: 0.01ms !important;
++    animation-iteration-count: 1 !important;
++    transition-duration: 0.01ms !important;
++  }
++}
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -105,7 +105,7 @@
+   };
+ 
+   return (
+-    <div className="min-h-screen bg-slate-100 flex flex-col font-sans text-slate-800 antialiased selection:bg-[#0057b8] selection:text-white">
++    <div className="ubj-app-shell flex flex-col font-sans text-slate-800 antialiased">
+       <SubscriptionWarningBanner 
+         subscription={subscription} 
+         onOpenDetails={() => setIsSubscriptionModalOpen(true)} 
+@@ -122,12 +122,12 @@
+         onToggleCollapse={() => setIsSidebarCollapsed(prev => !prev)}
+       />
+       
+-      <div className="flex-1 flex overflow-hidden relative">
++      <div className="flex-1 flex overflow-hidden relative min-h-0">
+         <Sidebar 
+           activeModule={activeModule} 
+           onSelectModule={(mod) => {
+             setActiveModule(mod);
+-            setIsMobileMenuOpen(false); // Ocultação automática do menu
++            setIsMobileMenuOpen(false);
+           }}
+           isMobileOpen={isMobileMenuOpen}
+           onCloseMobile={() => setIsMobileMenuOpen(false)}
+@@ -135,7 +135,7 @@
+           onToggleCollapse={() => setIsSidebarCollapsed(prev => !prev)}
+         />
+         
+-        <main className="flex-1 overflow-y-auto p-3 sm:p-5 lg:p-7 max-w-7xl w-full mx-auto min-w-0 transition-all duration-300">
++        <main className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-5 lg:p-7 max-w-7xl w-full mx-auto min-w-0 transition-all duration-300">
+           {renderModuleContent()}
+         </main>
+       </div>
+--- a/src/components/layout/Sidebar.tsx
++++ b/src/components/layout/Sidebar.tsx
+@@ -51,7 +51,7 @@
+       label: 'Painel Geral & Dashboard',
+       sub: 'Visão Executiva & Indicadores',
+       icon: LayoutDashboard,
+-      badge: { text: 'UbjFarma', color: 'bg-blue-900/60 text-blue-200 border border-blue-700' }
++      badge: { text: 'UbjFarma', color: 'bg-emerald-900/50 text-emerald-200 border border-emerald-700/60' }
+     },
+     {
+       id: 'mod0_seguranca',
+@@ -149,26 +149,27 @@
+       {/* Sidebar Retrátil / Drawer */}
+       <aside 
+         className={`
++          ubj-sidebar
+           fixed lg:sticky top-0 lg:top-16 z-50 lg:z-30
+           h-screen lg:h-[calc(100vh-4rem)]
+-          bg-slate-900 text-slate-300 flex flex-col shrink-0 border-r border-slate-800
++          text-slate-300 flex flex-col shrink-0
+           transition-all duration-300 ease-in-out shadow-2xl lg:shadow-none
+-          ${isCollapsed ? 'lg:w-20' : 'lg:w-72'}
+-          w-72 sm:w-80
++          ${isCollapsed ? 'lg:w-[4.5rem]' : 'lg:w-72'}
++          w-[min(20rem,88vw)]
+           ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+         `}
+       >
+         {/* Top Header / Subheader */}
+-        <div className="px-4 py-3.5 border-b border-slate-800 text-[11px] font-semibold tracking-wider uppercase text-slate-400 flex items-center justify-between">
++        <div className="px-4 py-3.5 border-b border-emerald-900/50 text-[11px] font-semibold tracking-wider uppercase text-emerald-100/60 flex items-center justify-between">
+           {/* Mobile view top bar */}
+           <div className="flex items-center justify-between w-full lg:hidden">
+             <div className="flex items-center gap-2">
+-              <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
+-              <span className="text-white font-bold text-xs tracking-wide">Módulos do Sistema Farma</span>
++              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
++              <span className="text-white font-bold text-xs tracking-wide">Módulos FarmaCore</span>
+             </div>
+             <button
+               onClick={onCloseMobile}
+-              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
++              className="p-1 rounded-lg text-emerald-100/70 hover:text-white hover:bg-emerald-900/40 transition-colors cursor-pointer"
+               title="Fechar Menu"
+             >
+               <X className="w-5 h-5" />
+@@ -179,13 +180,13 @@
+           <div className="hidden lg:flex items-center justify-between w-full">
+             {!isCollapsed ? (
+               <>
+-                <span className="truncate">Módulos do Sistema Farma</span>
++                <span className="truncate">Módulos do Sistema</span>
+                 <div className="flex items-center gap-1.5">
+-                  <span className="text-teal-400 font-mono text-[10px]">11 Módulos</span>
++                  <span className="text-emerald-400 font-mono text-[10px]">11</span>
+                   {onToggleCollapse && (
+                     <button
+                       onClick={onToggleCollapse}
+-                      className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors ml-1 cursor-pointer"
++                      className="p-1 rounded-md text-emerald-100/60 hover:text-white hover:bg-emerald-900/40 transition-colors ml-1 cursor-pointer"
+                       title="Recolher Menu (Ocultar Nomes)"
+                     >
+                       <ChevronLeft className="w-4 h-4" />
+@@ -198,10 +199,10 @@
+                 {onToggleCollapse && (
+                   <button
+                     onClick={onToggleCollapse}
+-                    className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
++                    className="p-1 rounded-md text-emerald-100/60 hover:text-white hover:bg-emerald-900/40 transition-colors cursor-pointer"
+                     title="Expandir Menu Completo"
+                   >
+-                    <ChevronRight className="w-4 h-4 text-teal-400" />
++                    <ChevronRight className="w-4 h-4 text-emerald-400" />
+                   </button>
+                 )}
+               </div>
+@@ -210,7 +211,7 @@
+         </div>
+ 
+         {/* Nav List de Módulos */}
+-        <nav className="p-2 space-y-1.5 flex-1 overflow-y-auto custom-scrollbar">
++        <nav className="p-2 space-y-1 flex-1 overflow-y-auto custom-scrollbar">
+           {menuItems.map(item => {
+             const isAllowed = hasAccess(item.id, 'view');
+             const isSelected = activeModule === item.id;
+@@ -221,26 +222,26 @@
+                 <button
+                   type="button"
+                   onClick={() => handleSelect(item.id)}
+-                  className={`w-full text-left rounded-xl transition-all flex items-center group relative cursor-pointer ${
++                  className={`w-full text-left rounded-xl transition-all duration-200 flex items-center group relative cursor-pointer ${
+                     isCollapsed ? 'justify-center p-3' : 'justify-between px-3 py-2.5 text-xs'
+                   } ${
+                     isSelected
+-                      ? 'bg-gradient-to-r from-[#0057b8] to-[#16a34a] text-white font-semibold shadow-md'
++                      ? 'ubj-sidebar-item-active font-semibold'
+                       : isAllowed
+-                        ? 'hover:bg-slate-800/80 text-slate-300 hover:text-white'
+-                        : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-300'
++                        ? 'hover:bg-emerald-900/35 text-slate-300 hover:text-white'
++                        : 'text-slate-500 hover:bg-emerald-950/30 hover:text-slate-300'
+                   }`}
+                   title={isCollapsed ? `${item.label} - ${item.sub}` : undefined}
+                 >
+                   <div className={`flex items-center gap-2.5 min-w-0 ${isCollapsed ? 'justify-center' : ''}`}>
+                     <Icon className={`w-4 h-4 shrink-0 ${
+-                      isSelected ? 'text-white' : isAllowed ? 'text-slate-400 group-hover:text-green-400' : 'text-slate-500'
++                      isSelected ? 'text-white' : isAllowed ? 'text-emerald-400/80 group-hover:text-emerald-300' : 'text-slate-600'
+                     }`} />
+                     
+                     {!isCollapsed && (
+                       <div className="truncate text-left">
+                         <div className="truncate font-medium leading-snug">{item.label}</div>
+-                        <div className={`truncate text-[10px] ${isSelected ? 'text-blue-100' : 'text-slate-400'}`}>{item.sub}</div>
++                        <div className={`truncate text-[10px] ${isSelected ? 'text-emerald-50/90' : 'text-slate-500'}`}>{item.sub}</div>
+                       </div>
+                     )}
+                   </div>
+--- a/src/components/layout/Header.tsx
++++ b/src/components/layout/Header.tsx
+@@ -52,14 +52,14 @@
+   const pendingSngpc = sngpcTransmissions.find(s => s.status === 'pendente');
+ 
+   return (
+-    <header className="bg-white border-b border-slate-200 sticky top-0 z-40 text-slate-800 shadow-2xs">
++    <header className="bg-white/90 backdrop-blur-md border-b border-emerald-100/80 sticky top-0 z-40 text-slate-800 shadow-[0_1px_0_rgba(22,163,74,0.06),0_8px_24px_rgba(15,23,42,0.04)]">
+       {/* Toast Alert bar if present */}
+       {toast && (
+         <div className={`px-4 py-2 text-xs font-medium flex items-center justify-between transition-all ${
+           toast.type === 'error' ? 'bg-rose-600 text-white' :
+           toast.type === 'warning' ? 'bg-amber-500 text-white' :
+           toast.type === 'success' ? 'bg-[#16a34a] text-white' :
+-          'bg-[#0057b8] text-white'
++          'bg-[#15803d] text-white'
+         }`}>
+           <div className="flex items-center gap-2 max-w-7xl mx-auto w-full">
+             {toast.type === 'error' ? <AlertCircle className="w-4 h-4 shrink-0" /> :
+@@ -77,12 +77,12 @@
+           <button
+             type="button"
+             onClick={onToggleMobileMenu}
+-            className="p-2 -ml-1 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-xl lg:hidden transition-colors cursor-pointer"
++            className="p-2 -ml-1 text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 rounded-xl lg:hidden transition-colors cursor-pointer"
+             title={isMobileMenuOpen ? "Fechar Menu de Módulos" : "Abrir Menu de Módulos"}
+             aria-label="Menu de Módulos"
+           >
+             {isMobileMenuOpen ? (
+-              <X className="w-5 h-5 text-teal-600" />
++              <X className="w-5 h-5 text-emerald-600" />
+             ) : (
+               <Menu className="w-5 h-5" />
+             )}
+@@ -102,11 +102,11 @@
+             <button
+               type="button"
+               onClick={onToggleCollapse}
+-              className="hidden lg:flex p-1.5 ml-1 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
++              className="hidden lg:flex p-1.5 ml-1 text-slate-500 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer"
+               title={isCollapsed ? "Expandir Menu Lateral (Módulos)" : "Recolher Menu Lateral (Módulos)"}
+             >
+               {isCollapsed ? (
+-                <PanelLeftOpen className="w-4 h-4 text-[#0057b8]" />
++                <PanelLeftOpen className="w-4 h-4 text-emerald-600" />
+               ) : (
+                 <PanelLeftClose className="w-4 h-4 text-slate-600" />
+               )}
+--- a/src/components/auth/LoginScreen.tsx
++++ b/src/components/auth/LoginScreen.tsx
+@@ -35,25 +35,26 @@
+ 
+   return (
+     <div 
+-      className="min-h-screen w-full flex items-center justify-center p-4 relative overflow-hidden bg-cover bg-center"
++      className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 relative overflow-hidden bg-cover bg-center"
+       style={{
+-        backgroundImage: `linear-gradient(rgba(240, 247, 255, 0.88), rgba(255, 255, 255, 0.94)), url('/fundo.svg'), url('/fundo.png')`
++        backgroundImage: `linear-gradient(165deg, rgba(6, 78, 42, 0.92) 0%, rgba(15, 118, 68, 0.88) 40%, rgba(240, 253, 244, 0.95) 100%), url('/fundo.svg'), url('/fundo.png')`
+       }}
+     >
+       {/* Decorative Brand Color Accents */}
+-      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-green-500/10 rounded-full blur-3xl pointer-events-none" />
++      <div className="absolute top-[-10%] left-[-5%] w-[28rem] h-[28rem] bg-emerald-400/20 rounded-full blur-3xl pointer-events-none" />
++      <div className="absolute bottom-[-10%] right-[-5%] w-[28rem] h-[28rem] bg-lime-300/15 rounded-full blur-3xl pointer-events-none" />
+ 
+       {/* Main Login Container */}
+       <div className="max-w-md w-full relative z-10 animate-in fade-in zoom-in-95 duration-200">
+-        <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden">
++        <div className="bg-white/97 backdrop-blur-md rounded-3xl shadow-[0_20px_60px_rgba(6,78,42,0.28)] border border-emerald-100/80 overflow-hidden">
+           {/* Top Brand Banner */}
+-          <div className="pt-8 pb-4 px-6 text-center border-b border-slate-100 bg-gradient-to-b from-blue-50/50 to-white">
++          <div className="pt-8 pb-4 px-6 text-center border-b border-emerald-50 bg-gradient-to-b from-emerald-50/80 to-white">
+             <BrandLogo variant="full" size="lg" className="mx-auto" />
++            <p className="mt-2 text-[11px] font-medium text-emerald-800/80">Tecnologia que cuida do seu negócio</p>
+             <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-[11px] font-semibold">
+-                <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+-                <span>Sistema de Gestão Farmacêutica</span>
++              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-semibold">
++                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
++                <span>ERP Farmacêutico · Pequeno e Médio Porte</span>
+               </div>
+               <div className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black border ${
+                 subscription.daysRemaining <= 5 
+@@ -78,7 +79,7 @@
+             <div>
+               <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+                 <span className="flex items-center gap-1.5">
+-                  <Building2 className="w-3.5 h-3.5 text-blue-600" />
++                  <Building2 className="w-3.5 h-3.5 text-emerald-600" />
+                   Filial de Acesso
+                 </span>
+                 <span className="text-[10px] text-slate-600 font-normal">Identificação de Loja</span>
+@@ -89,7 +90,7 @@
+                   const b = branches.find(item => item.id === e.target.value);
+                   if (b) setActiveBranch(b);
+                 }}
+-                className="w-full px-3.5 py-2.5 text-xs font-semibold border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-800 cursor-pointer"
++                className="w-full px-3.5 py-2.5 text-xs font-semibold border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 transition-all text-slate-800 cursor-pointer"
+               >
+                 {branches.map(b => (
+                   <option key={b.id} value={b.id}>
+@@ -102,7 +103,7 @@
+             {/* Username */}
+             <div>
+               <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+-                <User className="w-3.5 h-3.5 text-blue-600" />
++                <User className="w-3.5 h-3.5 text-emerald-600" />
+                 Login de Acesso / Usuário
+               </label>
+               <div className="relative">
+@@ -115,7 +116,8 @@
+                     setErrorMsg('');
+                   }}
+                   placeholder="Digite seu usuário"
+-                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-900"
++                  className="w-full px-3.5 py-2.5 text-xs font-medium border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 transition-all text-slate-900"
++                  autoComplete="username"
+                 />
+               </div>
+             </div>
+@@ -136,7 +138,8 @@
+                     setErrorMsg('');
+                   }}
+                   placeholder="••••••••"
+-                  className="w-full pl-3.5 pr-10 py-2.5 text-xs font-medium border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-900"
++                  className="w-full pl-3.5 pr-10 py-2.5 text-xs font-medium border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 transition-all text-slate-900"
++                  autoComplete="current-password"
+                 />
+                 <button
+                   type="button"
+@@ -174,7 +177,7 @@
+             <button
+               type="submit"
+               disabled={loading}
+-              className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-[#0057b8] via-[#0066cc] to-[#16a34a] hover:from-[#0047a5] hover:to-[#15803d] shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
++              className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white ubj-gradient hover:brightness-105 shadow-md shadow-emerald-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-60"
+             >
+               {loading ? (
+                 <span>Autenticando sessão...</span>
+@@ -190,7 +193,7 @@
+           {/* Security Banner Footer */}
+           <div className="px-6 py-3 bg-slate-50/80 border-t border-slate-100 text-center">
+             <span className="text-[11px] text-slate-600 flex items-center justify-center gap-1.5 font-medium">
+-              <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
++              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+               Autenticação protegida por criptografia e trilha de auditoria
+             </span>
+           </div>
+--- a/src/components/modules/ModDashboard.tsx
++++ b/src/components/modules/ModDashboard.tsx
+@@ -109,7 +109,7 @@
+             <div className="space-y-1.5 text-xs">
+               <button
+                 onClick={() => onNavigate('mod2_pdv')}
+-                className="w-full py-2 px-3 bg-gradient-to-r from-[#0057b8] to-[#16a34a] hover:from-[#0047a5] hover:to-[#15803d] text-white font-bold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
++                className="w-full py-2 px-3 ubj-gradient hover:brightness-105 text-white font-bold rounded-xl shadow-sm shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+               >
+                 <ShoppingCart className="w-3.5 h-3.5" />
+                 Acessar PDV / Caixa (F2)
+@@ -147,7 +147,7 @@
+       </div>
+ 
+       {/* KPI Cards Row */}
+-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
++      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+         {/* Card 1: Vendas Hoje */}
+         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
+           <div className="flex items-center justify-between text-slate-500 text-xs">
+@@ -235,7 +235,7 @@
+           {/* Módulo 2: PDV */}
+           <button
+             onClick={() => onNavigate('mod2_pdv')}
+-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
++            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
+           >
+             <div>
+               <div className="flex items-center justify-between mb-3">
+@@ -262,7 +262,7 @@
+           {/* Módulo 3: Estoque */}
+           <button
+             onClick={() => onNavigate('mod3_estoque')}
+-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
++            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
+           >
+             <div>
+               <div className="flex items-center justify-between mb-3">
+@@ -289,7 +289,7 @@
+           {/* Módulo 5: Fiscal & SNGPC */}
+           <button
+             onClick={() => onNavigate('mod5_fiscal')}
+-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
++            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
+           >
+             <div>
+               <div className="flex items-center justify-between mb-3">
+@@ -316,7 +316,7 @@
+           {/* Módulo 8: Serviços Farmacêuticos */}
+           <button
+             onClick={() => onNavigate('mod8_servicos')}
+-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-teal-500 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
++            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
+           >
+             <div>
+               <div className="flex items-center justify-between mb-3">
+@@ -343,7 +343,7 @@
+           {/* Módulo 4: Compras */}
+           <button
+             onClick={() => onNavigate('mod4_compras')}
+-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
++            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
+           >
+             <div>
+               <div className="flex items-center justify-between mb-3">
+@@ -370,7 +370,7 @@
+           {/* Módulo 0: Segurança & RBAC */}
+           <button
+             onClick={() => onNavigate('mod0_seguranca')}
+-            className="p-5 bg-white rounded-2xl border border-slate-200 hover:border-slate-800 hover:shadow-md transition-all text-left flex flex-col justify-between group cursor-pointer"
++            className="p-5 bg-white rounded-2xl border border-slate-200 ubj-card-hover hover:border-emerald-400 text-left flex flex-col justify-between group cursor-pointer"
+           >
+             <div>
+               <div className="flex items-center justify-between mb-3">
